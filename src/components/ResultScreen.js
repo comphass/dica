@@ -99,13 +99,8 @@ function RadarChart({ values, description }) {
     return () => cancelAnimationFrame(rafRef.current);
   }, []);
 
-  /* A escala é relativa ao eixo mais alto, não a 100. Num instrumento de
-     escolha forçada com quatro eixos, o máximo real gira em torno de 50%:
-     numa grade de 0 a 100 todo mundo via um polígono minúsculo. */
-  const peak = Math.max(...values, 1);
-
   const pt = (val, ai) => {
-    const r = R * (val / peak) * t;
+    const r = R * (val / 100) * t;
     return [CX + r * Math.cos(angles[ai]), CY + r * Math.sin(angles[ai])];
   };
 
@@ -338,7 +333,7 @@ function ResultScreen({ counts, onReset }) {
               <RadarChart values={values} description={`Mapa DICA: ${chartDescription}`} />
             </div>
             <p className="radar-caption">
-              A grade é relativa ao seu eixo mais alto, não a 100%.
+              A grade representa a escala de 0% a 100%.
             </p>
 
             <div className="disc-legend">
