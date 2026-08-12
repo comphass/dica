@@ -1,52 +1,100 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
-const DISC_LABELS = { D: 'D', I: 'I', C: 'C', A: 'A' };
+const BLOCK_SIZE = 6;
 
-function QuestionScreen({ question, onAnswer, onPrevious, progress, questionNumber, totalQuestions }) {
-  const [selected, setSelected] = useState(null);
+function QuestionScreen({
+  question,
+  selected,
+  onAnswer,
+  onPrevious,
+  questionNumber,
+  totalQuestions,
+}) {
+  const [choice, setChoice] = useState(selected);
+  const headingRef = useRef(null);
+  const pointerRef = useRef(false);
+  const timerRef = useRef(null);
 
-  useEffect(() => { setSelected(null); }, [questionNumber]);
+  useEffect(() => {
+    setChoice(selected);
+    if (headingRef.current) headingRef.current.focus();
+    document.title = `Questão ${questionNumber} de ${totalQuestions} · DICA`;
+    return () => window.clearTimeout(timerRef.current);
+  }, [questionNumber, selected, totalQuestions]);
 
-  const handleSelect = (type) => {
-    if (selected) return;
-    setSelected(type);
-    setTimeout(() => onAnswer(type), 380);
+  /* Avanço automático só no toque e no clique. No teclado, as setas trocam a
+     seleção do grupo de radio a cada tecla: avançar sozinho tiraria a pessoa
+     da tela antes de ela terminar de ler as quatro opções. */
+  const select = (type) => {
+    setChoice(type);
+    if (!pointerRef.current) return;
+    pointerRef.current = false;
+    window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => onAnswer(type), 380);
   };
 
+  const block = Math.ceil(questionNumber / BLOCK_SIZE);
+  const blocks = Math.ceil(totalQuestions / BLOCK_SIZE);
+  const progress = questionNumber / totalQuestions;
+  const isLast = questionNumber === totalQuestions;
+
   return (
-    <div className="app-shell">
+    <main className="app-shell">
       <header className="qs-header anim-fade-in">
         <span className="logo-mark">DICA</span>
-        <span className="qs-step">{questionNumber} / {totalQuestions}</span>
+        <span className="qs-step">
+          Bloco {block} de {blocks}
+          <span className="sr-only">, </span>
+          <span aria-hidden="true"> · </span>
+          {questionNumber} / {totalQuestions}
+        </span>
       </header>
 
-      <div className="progress-track">
-        <div className="progress-fill" style={{ width: `${progress}%` }} />
+      <div
+        className="progress-track"
+        role="progressbar"
+        aria-valuenow={questionNumber}
+        aria-valuemin={1}
+        aria-valuemax={totalQuestions}
+        aria-label="Progresso do questionário"
+      >
+        <div className="progress-fill" style={{ transform: `scaleX(${progress})` }} />
       </div>
 
       <div key={questionNumber} className="anim-fade-up" style={{ flex: 1 }}>
-        <p className="qs-question-sub">Escolha a palavra que melhor descreve você</p>
-        <h2 className="qs-question">Como você se vê agindo?</h2>
+        <h1 className="qs-question" ref={headingRef} tabIndex={-1}>
+          Escolha o que melhor descreve você
+        </h1>
+        <p className="qs-question-sub">
+          Não há resposta certa. Vá pela primeira reação.
+        </p>
 
-        <div className="option-list" style={{ marginTop: '2rem' }}>
-          {question.map((opt, idx) => {
-            const letters = ['A', 'B', 'C', 'D'];
-            const isSelected = selected === opt.type;
+        <fieldset className="option-list">
+          <legend className="sr-only">
+            Questão {questionNumber} de {totalQuestions}
+          </legend>
+
+          {question.map((opt) => {
+            const isSelected = choice === opt.type;
             return (
-              <div
+              <label
                 key={opt.type}
                 className={`option-card${isSelected ? ' is-selected' : ''}`}
-                onClick={() => handleSelect(opt.type)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && handleSelect(opt.type)}
+                onPointerDown={() => { pointerRef.current = true; }}
               >
-                <div className="option-badge">{letters[idx]}</div>
-                <span style={{ fontSize: '1.05rem' }}>{opt.text}</span>
-              </div>
+                <input
+                  type="radio"
+                  name={`questao-${questionNumber}`}
+                  value={opt.type}
+                  checked={isSelected}
+                  onChange={() => select(opt.type)}
+                />
+                <span className="option-badge" aria-hidden="true" />
+                <span>{opt.text}</span>
+              </label>
             );
           })}
-        </div>
+        </fieldset>
       </div>
 
       <div className="qs-footer anim-fade-in">
@@ -54,16 +102,21 @@ function QuestionScreen({ question, onAnswer, onPrevious, progress, questionNumb
           className="btn-ghost"
           onClick={onPrevious}
           style={{
-            opacity: questionNumber > 1 ? 1 : 0,
-            pointerEvents: questionNumber > 1 ? 'auto' : 'none',
-            display: 'flex', alignItems: 'center', gap: '0.4rem',
-            transition: 'opacity 0.2s',
+            visibility: questionNumber > 1 ? 'visible' : 'hidden',
           }}
         >
           ← Questão anterior
         </button>
+
+        <button
+          className="btn-inline"
+          onClick={() => choice && onAnswer(choice)}
+          disabled={!choice}
+        >
+          {isLast ? 'Ver resultado' : 'Continuar'}
+        </button>
       </div>
-    </div>
+    </main>
   );
 }
 

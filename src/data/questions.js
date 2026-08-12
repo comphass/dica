@@ -1,148 +1,154 @@
+/*
+ * Banco de itens DICA, 24 blocos de escolha forçada.
+ * Os itens são substantivos, não adjetivos: substantivo abstrato não flexiona
+ * em gênero, então cada bloco lê igual para qualquer pessoa que responda.
+ * A ordem dos blocos e o mapeamento de tipo vêm do material impresso de origem.
+ */
 const questionsData = [
     [
-      { text: "Enérgico", type: "D" },
-      { text: "Expressivo", type: "I" },
-      { text: "Cuidadoso", type: "C" },
-      { text: "Controlado", type: "A" }
+      { text: "Energia", type: "D" },
+      { text: "Expressividade", type: "I" },
+      { text: "Cuidado", type: "C" },
+      { text: "Autocontrole", type: "A" }
     ],
     [
-      { text: "Pioneiro", type: "D" },
-      { text: "Empolgante", type: "I" },
-      { text: "Exato", type: "C" },
-      { text: "Satisfeito", type: "A" }
+      { text: "Pioneirismo", type: "D" },
+      { text: "Empolgação", type: "I" },
+      { text: "Exatidão", type: "C" },
+      { text: "Satisfação", type: "A" }
     ],
     [
-      { text: "Audacioso", type: "D" },
-      { text: "Animado", type: "I" },
-      { text: "Precioso", type: "C" },
-      { text: "Disposto", type: "A" }
+      { text: "Audácia", type: "D" },
+      { text: "Animação", type: "I" },
+      { text: "Precisão", type: "C" },
+      { text: "Disposição", type: "A" }
     ],
     [
-      { text: "Argumentativo", type: "D" },
-      { text: "Imprevisível", type: "I" },
-      { text: "Cético", type: "C" },
-      { text: "Indeciso", type: "A" }
+      { text: "Argumentação", type: "D" },
+      { text: "Imprevisibilidade", type: "I" },
+      { text: "Ceticismo", type: "C" },
+      { text: "Indecisão", type: "A" }
     ],
     [
-      { text: "Ousado", type: "D" },
-      { text: "Extrovertido", type: "I" },
-      { text: "Respeitoso", type: "C" },
-      { text: "Paciente", type: "A" }
+      { text: "Ousadia", type: "D" },
+      { text: "Extroversão", type: "I" },
+      { text: "Respeito", type: "C" },
+      { text: "Paciência", type: "A" }
     ],
     [
-      { text: "Auto-Confiante", type: "D" },
-      { text: "Persuasivo", type: "I" },
-      { text: "Lógico", type: "C" },
-      { text: "Mandão", type: "A" }
+      { text: "Autoconfiança", type: "D" },
+      { text: "Persuasão", type: "I" },
+      { text: "Lógica", type: "C" },
+      { text: "Comando", type: "A" }
     ],
     [
-      { text: "Decidido", type: "D" },
-      { text: "Festivo", type: "I" },
-      { text: "Cauteloso", type: "C" },
-      { text: "Moderado", type: "A" }
+      { text: "Decisão", type: "D" },
+      { text: "Festividade", type: "I" },
+      { text: "Prudência", type: "C" },
+      { text: "Moderação", type: "A" }
     ],
     [
-      { text: "Afirmativo", type: "D" },
-      { text: "Querido", type: "I" },
-      { text: "Perfeccionista", type: "C" },
-      { text: "Generoso", type: "A" }
+      { text: "Afirmação", type: "D" },
+      { text: "Estima", type: "I" },
+      { text: "Perfeccionismo", type: "C" },
+      { text: "Generosidade", type: "A" }
     ],
     [
-      { text: "Inflexível", type: "D" },
-      { text: "Vívida", type: "I" },
-      { text: "Modesto", type: "C" },
-      { text: "Pacato", type: "A" }
+      { text: "Inflexibilidade", type: "D" },
+      { text: "Vivacidade", type: "I" },
+      { text: "Modéstia", type: "C" },
+      { text: "Serenidade", type: "A" }
     ],
     [
-      { text: "Persistente", type: "D" },
-      { text: "Adaptável", type: "I" },
-      { text: "Sistemático", type: "C" },
-      { text: "Amável", type: "A" }
+      { text: "Persistência", type: "D" },
+      { text: "Adaptabilidade", type: "I" },
+      { text: "Sistemática", type: "C" },
+      { text: "Amabilidade", type: "A" }
     ],
     [
-      { text: "Determinado", type: "D" },
-      { text: "Falante", type: "I" },
-      { text: "Submisso", type: "C" },
-      { text: "Prestativo", type: "A" }
+      { text: "Determinação", type: "D" },
+      { text: "Comunicabilidade", type: "I" },
+      { text: "Submissão", type: "C" },
+      { text: "Prestatividade", type: "A" }
     ],
     [
-      { text: "Obstinado", type: "D" },
-      { text: "Brincalhão", type: "I" },
-      { text: "Observador", type: "C" },
-      { text: "Amistoso", type: "A" }
+      { text: "Obstinação", type: "D" },
+      { text: "Humor", type: "I" },
+      { text: "Observação", type: "C" },
+      { text: "Cordialidade", type: "A" }
     ],
     [
-      { text: "Aventureiro", type: "D" },
-      { text: "Encantador", type: "I" },
-      { text: "Disciplinado", type: "C" },
-      { text: "Intencional", type: "A" }
+      { text: "Aventura", type: "D" },
+      { text: "Encanto", type: "I" },
+      { text: "Disciplina", type: "C" },
+      { text: "Intenção", type: "A" }
     ],
     [
-      { text: "Agressivo", type: "D" },
-      { text: "Atraente", type: "I" },
-      { text: "Influente", type: "C" },
-      { text: "Constante", type: "A" }
+      { text: "Agressividade", type: "D" },
+      { text: "Atratividade", type: "I" },
+      { text: "Influência", type: "C" },
+      { text: "Constância", type: "A" }
     ],
     [
-      { text: "Determinado", type: "D" },
-      { text: "Idealista", type: "I" },
-      { text: "Analítico", type: "C" },
-      { text: "Compreensivo", type: "A" }
+      { text: "Determinação", type: "D" },
+      { text: "Idealismo", type: "I" },
+      { text: "Análise", type: "C" },
+      { text: "Compreensão", type: "A" }
     ],
     [
-      { text: "Controlador", type: "D" },
-      { text: "Impulsivo", type: "I" },
-      { text: "Crítico", type: "C" },
-      { text: "Vagaroso", type: "A" }
+      { text: "Controle", type: "D" },
+      { text: "Impulsividade", type: "I" },
+      { text: "Crítica", type: "C" },
+      { text: "Lentidão", type: "A" }
     ],
     [
-      { text: "Forte Personalidade", type: "D" },
-      { text: "Vigoroso", type: "I" },
-      { text: "Competitivo", type: "C" },
-      { text: "Descontraído", type: "A" }
+      { text: "Personalidade forte", type: "D" },
+      { text: "Vigor", type: "I" },
+      { text: "Competitividade", type: "C" },
+      { text: "Descontração", type: "A" }
     ],
     [
-      { text: "Independente", type: "D" },
-      { text: "Influente", type: "I" },
-      { text: "Metódico", type: "C" },
-      { text: "Gentil", type: "A" }
+      { text: "Independência", type: "D" },
+      { text: "Influência", type: "I" },
+      { text: "Método", type: "C" },
+      { text: "Gentileza", type: "A" }
     ],
     [
-      { text: "Franco", type: "D" },
-      { text: "Popular", type: "I" },
-      { text: "Idealista", type: "C" },
-      { text: "Agradável", type: "A" }
+      { text: "Franqueza", type: "D" },
+      { text: "Popularidade", type: "I" },
+      { text: "Idealismo", type: "C" },
+      { text: "Simpatia", type: "A" }
     ],
     [
-      { text: "Impaciente", type: "D" },
-      { text: "Emocional", type: "I" },
-      { text: "Sério", type: "C" },
-      { text: "Procrastinador", type: "A" }
+      { text: "Impaciência", type: "D" },
+      { text: "Emotividade", type: "I" },
+      { text: "Seriedade", type: "C" },
+      { text: "Procrastinação", type: "A" }
     ],
     [
-      { text: "Competitivo", type: "D" },
-      { text: "Espontâneo", type: "I" },
-      { text: "Ensinável", type: "C" },
-      { text: "Leal", type: "A" }
+      { text: "Competitividade", type: "D" },
+      { text: "Espontaneidade", type: "I" },
+      { text: "Aprendizado", type: "C" },
+      { text: "Lealdade", type: "A" }
     ],
     [
-      { text: "Corajoso", type: "D" },
-      { text: "Convincente", type: "I" },
-      { text: "Auto Sacrificante", type: "C" },
-      { text: "Atencioso", type: "A" }
+      { text: "Coragem", type: "D" },
+      { text: "Convencimento", type: "I" },
+      { text: "Autossacrifício", type: "C" },
+      { text: "Atenção", type: "A" }
     ],
     [
-      { text: "Empreendedor", type: "D" },
-      { text: "Volúvel", type: "I" },
-      { text: "Calmo", type: "C" },
-      { text: "Dependente", type: "A" }
+      { text: "Empreendedorismo", type: "D" },
+      { text: "Volubilidade", type: "I" },
+      { text: "Calma", type: "C" },
+      { text: "Dependência", type: "A" }
     ],
     [
-      { text: "Direcionador", type: "D" },
-      { text: "Estimulante", type: "I" },
-      { text: "Convencional", type: "C" },
-      { text: "Tolerante", type: "A" }
+      { text: "Direção", type: "D" },
+      { text: "Estímulo", type: "I" },
+      { text: "Convenção", type: "C" },
+      { text: "Tolerância", type: "A" }
     ]
   ];
-  
+
   export default questionsData;

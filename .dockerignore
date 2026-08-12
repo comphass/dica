@@ -1,0 +1,12 @@
+node_modules
+.git
+.github
+.env*
+*.md
+Dockerfile*
+docker-compose*
+.dockerignore
+coverage
+.nyc_output
+.playwright-mcp
+stitch

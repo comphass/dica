@@ -1,22 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap');
 
 :root {
-  --bg:           #f7f3ee;
-  --surface:      #fdfcfa;
-  --fg:           #2a2420;
-  --muted:        #7a6f68;
-  --border:       #e8e0d8;
-  --accent:       #b85c38;
-  --accent-light: #f5ede8;
-  --accent-mid:   #d4785a;
+  --bg:           #f4f5f7;
+  --surface:      #ffffff;
+  --fg:           #14181b;
+  /* Paleta derivada da identidade Edificando: ciano de marca #1fb1c9,
+     Montserrat, fundo claro #f4f5f7 e superfície branca, que são os próprios
+     tokens do site deles.
+     O ciano puro fica em 2.35:1 sobre o fundo, então ele só aparece em
+     decoração; tudo que informa usa a versão escurecida, que é a mesma cor
+     de marca com luminosidade suficiente para ser lida.
+     --muted 5.9:1 e --border-strong 3.1:1, mínimos de AA e do WCAG 1.4.11. */
+  --brand:         #1fb1c9;
+  --muted:         #55606a;
+  --border:        #dfe3e8;
+  --border-strong: #7f8f9b;
+  --accent:        #1a94a8;
+  --accent-strong: #0f7382;
+  --accent-light:  #e6f4f7;
+  --accent-mid:    #1fb1c9;
 
   --font-display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --font-body:    -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
 
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow-card: 0 1px 3px rgba(40,20,10,.04), 0 8px 24px rgba(40,20,10,.06);
-  --shadow-hover: 0 4px 16px rgba(40,20,10,.08);
+  --shadow-card: 0 1px 3px rgba(16,32,40,.05), 0 8px 24px rgba(16,32,40,.07);
+  --shadow-hover: 0 4px 16px rgba(16,32,40,.10);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,6 +39,26 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 button { font-family: inherit; cursor: pointer; }
+
+/* Nenhum estilo de foco existia nesta folha: quem navega por teclado ficava
+   com o anel de 1px do navegador sobre creme. */
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+[tabindex="-1"]:focus { outline: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 500;
@@ -67,6 +97,8 @@ h1, h2, h3 {
   margin: 0 auto;
   padding: 0 1.5rem 4rem;
   min-height: 100vh;
+  /* dvh evita que o rodapé fique sob a barra de endereço no Safari iOS */
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -87,7 +119,9 @@ h1, h2, h3 {
 
 /* ── Buttons ────────────────────────────────────────── */
 .btn-primary {
-  background: var(--accent);
+  /* accent-strong e não accent: branco sobre #1a94a8 fica em 3.59:1 e
+     reprova AA para texto de 16px */
+  background: var(--accent-strong);
   color: #fff;
   border: none;
   border-radius: 99px;
@@ -102,7 +136,7 @@ h1, h2, h3 {
 .btn-primary:hover {
   opacity: 0.9;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(184,92,56,.3);
+  box-shadow: 0 4px 14px rgba(15,115,130,.28);
 }
 .btn-secondary {
   background: transparent;
@@ -194,49 +228,62 @@ h1, h2, h3 {
   font-variant-numeric: tabular-nums;
 }
 
+/* A trilha é dividida em 4 marcos de 6 questões: 24 passos idênticos não
+   dão noção de progresso, 4 blocos dão. */
 .progress-track {
-  height: 3px;
+  height: 6px;
+  /* trilha clara e preenchimento escuro: com os dois em tons médios, o
+     progresso ficava a 1.08:1 e não dava para ver o que já foi respondido */
   background: var(--border);
   border-radius: 99px;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.5rem;
   overflow: hidden;
+  -webkit-mask-image: repeating-linear-gradient(
+    to right, #000 0 calc(25% - 3px), transparent calc(25% - 3px) 25%);
+  mask-image: repeating-linear-gradient(
+    to right, #000 0 calc(25% - 3px), transparent calc(25% - 3px) 25%);
 }
 .progress-fill {
   height: 100%;
-  background: var(--accent);
-  border-radius: 99px;
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  background: var(--accent-strong);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* A instrução é a mesma nas 24 telas, então ela não é o conteúdo: as quatro
+   palavras é que são. A escala reflete isso. */
 .qs-question {
-  font-size: 1.75rem;
-  margin-bottom: 0.75rem;
-  line-height: 1.25;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-bottom: 0.35rem;
+  line-height: 1.4;
 }
 .qs-question-sub {
   font-size: 0.9rem;
   color: var(--muted);
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   font-family: var(--font-body);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 500;
 }
 
-.option-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.option-list { display: flex; flex-direction: column; gap: 0.75rem; border: 0; }
 .option-card {
   background: var(--surface);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius);
-  padding: 1.1rem 1.25rem;
+  padding: 1.15rem 1.25rem;
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
   color: var(--fg);
   text-align: left;
+  min-height: 60px;
 }
 .option-card:hover {
   border-color: var(--accent-mid);
@@ -244,38 +291,68 @@ h1, h2, h3 {
   box-shadow: var(--shadow-hover);
 }
 .option-card.is-selected {
-  border-color: var(--accent);
+  border-color: var(--accent-strong);
   background: var(--accent-light);
 }
+/* O radio nativo fica sob o indicador desenhado: mantém Espaço, setas e o
+   "2 de 4" anunciado pelo leitor de tela, que o div role=button não dava. */
+.option-card input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.option-card:focus-within {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
 .option-badge {
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 1.5px solid var(--border);
+  border: 2px solid var(--border-strong);
   background: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--muted);
   flex-shrink: 0;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
-  letter-spacing: 0;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 .option-card.is-selected .option-badge {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  box-shadow: inset 0 0 0 3px var(--surface);
 }
 
 .qs-footer {
   padding-top: 2rem;
   margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
+/* Alvo de toque: o link anterior tinha 26px de altura e reprovava os 44pt. */
+.qs-footer .btn-ghost {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.5rem;
+}
+.btn-inline {
+  background: none;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 99px;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  transition: border-color 0.18s, background 0.18s, opacity 0.18s;
+}
+.btn-inline:hover:not(:disabled) { border-color: var(--accent-mid); background: var(--surface); }
+.btn-inline:disabled { opacity: 0.45; cursor: not-allowed; }
 
 @media (max-width: 480px) {
-  .qs-question { font-size: 1.4rem; }
+  .option-card { font-size: 1.2rem; }
 }
 
 /* ═══════════════════════════════════════════════════
@@ -331,15 +408,6 @@ h1, h2, h3 {
   padding: 2.75rem 2.25rem;
   box-shadow: var(--shadow-card);
 }
-.report-card__eyebrow {
-  font-size: 0.8rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 500;
-  margin-bottom: 0.75rem;
-  font-family: var(--font-body);
-}
 .report-card__title {
   font-size: 3rem;
   margin-bottom: 0.4rem;
@@ -351,13 +419,6 @@ h1, h2, h3 {
   font-family: var(--font-body);
   font-weight: 400;
   margin-bottom: 2rem;
-}
-.report-card__desc {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: var(--fg);
-  max-width: 540px;
-  margin-bottom: 2.5rem;
 }
 .report-card__divider {
   border: none;
@@ -387,7 +448,7 @@ h1, h2, h3 {
   overflow: visible;
 }
 
-/* DISC legend */
+/* Legenda DICA */
 .disc-legend {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -418,31 +479,36 @@ h1, h2, h3 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Bar chart (alternative to radar for result) */
-.trait-bars { display: flex; flex-direction: column; gap: 1.1rem; margin-top: 1.5rem; }
-.trait-row { display: flex; align-items: center; gap: 1rem; }
-.trait-label { width: 88px; font-size: 0.9rem; color: var(--fg); font-weight: 500; }
-.trait-track {
-  flex: 1;
-  height: 5px;
-  background: var(--border);
-  border-radius: 99px;
-  overflow: hidden;
-}
-.trait-fill {
-  height: 100%;
-  background: var(--accent);
-  border-radius: 99px;
-  width: 0%;
-  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.trait-val {
-  width: 38px;
-  text-align: right;
-  font-size: 0.875rem;
+.radar-caption {
+  font-size: 0.85rem;
   color: var(--muted);
-  font-variant-numeric: tabular-nums;
+  text-align: center;
+  margin-top: -0.5rem;
+  margin-bottom: 1.5rem;
 }
+
+/* Leitura do resultado */
+.rs-date { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.25rem; }
+.rs-list { margin-bottom: 2.5rem; }
+.rs-list h2 {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: 0.75rem;
+}
+.rs-list ul { padding-left: 1.1rem; }
+.rs-list li { margin-bottom: 0.5rem; line-height: 1.6; }
+.rs-list li::marker { color: var(--accent-strong); }
+.rs-combined { margin-bottom: 2.5rem; }
+.rs-combined h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+.rs-combined p { margin-bottom: 0.75rem; }
+
+/* As três listas ficam empilhadas: dentro da coluna de texto do relatório,
+   três colunas deixam a medida em quatro palavras por linha. */
 
 /* Action buttons */
 .rs-actions {
@@ -453,6 +519,21 @@ h1, h2, h3 {
   justify-content: center;
 }
 
+.pdf-capture {
+  min-height: 0 !important;
+  padding-bottom: 0 !important;
+}
+.pdf-capture .rs-actions,
+.pdf-capture .rs-header .btn-ghost {
+  display: none !important;
+}
+.pdf-capture .anim-fade-in,
+.pdf-capture .anim-fade-up,
+.pdf-capture .anim-slide-up {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
 @media (max-width: 500px) {
   .report-card { padding: 2rem 1.25rem; }
   .report-card__title { font-size: 2.25rem; }
@@ -460,4 +541,71 @@ h1, h2, h3 {
   .rs-actions { flex-direction: column; }
   .rs-actions .btn-primary,
   .rs-actions .btn-secondary { width: 100%; text-align: center; }
+}
+
+/* Coluna única centralizada em qualquer largura: o relatório é curto o
+   bastante para não precisar de duas colunas, e a leitura fica melhor. */
+
+/* ═══════════════════════════════════════════════════
+   IMPRESSÃO
+   Preserva a medida do relatório na tela e remove controles que não pertencem
+   ao documento impresso.
+═══════════════════════════════════════════════════ */
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+
+  /* Sem isto o navegador descarta todo fundo e cor: o cartão saía branco com
+     texto cinza claro, e o mapa perdia os quatro eixos coloridos. */
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body { background: var(--bg); }
+
+  .rs-actions,
+  .qs-footer { display: none !important; }
+  /* a marca fica na folha, o botão de refazer não */
+  .rs-header .btn-ghost { display: none; }
+
+  /* Mantém a mesma largura máxima da tela: sem isto o cartão ocupava toda a
+     largura útil do A4 e o relatório impresso ficava visualmente mais largo. */
+  .app-shell {
+    width: 100%;
+    max-width: 680px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0 1.5rem 2rem;
+  }
+
+  .report-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    padding: 1.5rem 1.25rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .rs-header { padding: 0.75rem 0 0.75rem; }
+  .report-card__title { font-size: 2.5rem; }
+  .report-card__subtitle { font-size: 1.05rem; margin-bottom: 1rem; }
+  .rs-date { margin-bottom: 0.75rem; }
+  .report-card__divider { margin-bottom: 1rem; }
+  .report-card__section-label { margin-bottom: 1rem; }
+  .rs-list { margin-bottom: 1rem; }
+  .rs-list li { break-inside: avoid; margin-bottom: 0.35rem; }
+  .radar-wrap { margin-bottom: 0.25rem; }
+  .radar-svg { max-width: 300px; }
+  .radar-caption { margin-bottom: 0.75rem; }
+
+  .anim-fade-in,
+  .anim-fade-up,
+  .anim-slide-up { animation: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
