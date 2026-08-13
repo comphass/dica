@@ -1,0 +1,83 @@
+name: Load test
+
+on:
+  workflow_dispatch:
+    inputs:
+      vus:
+        description: Acessos simultâneos
+        required: true
+        default: '100'
+        type: choice
+        options:
+          - '100'
+          - '200'
+          - '300'
+          - '400'
+          - '500'
+      duration:
+        description: Tempo no platô
+        required: true
+        default: '60s'
+        type: choice
+        options:
+          - '30s'
+          - '60s'
+          - '120s'
+      url:
+        description: URL
+        required: true
+        default: https://dica.hasslab.pro/
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    name: k6 (${{ github.event.inputs.vus }} VUs)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run k6
+        id: k6
+        run: |
+          mkdir -p "${RUNNER_TEMP}/k6"
+          chmod 777 "${RUNNER_TEMP}/k6"
+          set +e
+          docker run --rm \
+            -e VUS="${{ github.event.inputs.vus }}" \
+            -e DURATION="${{ github.event.inputs.duration }}" \
+            -e BASE_URL="${{ github.event.inputs.url }}" \
+            -v "${{ github.workspace }}/load:/scripts:ro" \
+            -v "${RUNNER_TEMP}/k6:/out" \
+            grafana/k6:0.54.0 run \
+              --summary-export=/out/summary.json \
+              /scripts/k6-homepage.js
+          echo "exit_code=$?" >> "${GITHUB_OUTPUT}"
+          set -e
+          test -f "${RUNNER_TEMP}/k6/summary.json"
+
+      - name: Summary
+        if: always()
+        env:
+          VUS: ${{ github.event.inputs.vus }}
+          DURATION: ${{ github.event.inputs.duration }}
+          BASE_URL: ${{ github.event.inputs.url }}
+          K6_EXIT_CODE: ${{ steps.k6.outputs.exit_code }}
+        run: python3 load/format-summary.py "${RUNNER_TEMP}/k6/summary.json"
+
+      - name: Upload summary.json
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-summary-${{ github.event.inputs.vus }}vus
+          path: ${{ runner.temp }}/k6/summary.json
+          retention-days: 14
+
+      - name: Fail if k6 thresholds failed
+        if: steps.k6.outputs.exit_code != '0'
+        run: |
+          echo "k6 saiu com código ${{ steps.k6.outputs.exit_code }} (limiar ou erro de execução)."
+          exit 1
