@@ -3,7 +3,7 @@ import { check, sleep } from 'k6';
 
 const VUS = Number(__ENV.VUS || 100);
 const HOLD = __ENV.DURATION || '60s';
-const BASE_URL = (__ENV.BASE_URL || 'https://dica.hasslab.pro').replace(/\/$/, '');
+const BASE_URL = (__ENV.BASE_URL || 'https://dica.comphass.com.br').replace(/\/$/, '');
 
 export const options = {
   summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(95)', 'p(99)'],

@@ -64,10 +64,10 @@ metadata:
 spec:
   tls:
   - hosts:
-    - dica.hasslab.pro
+    - dica.comphass.com.br
     secretName: dica-tls
   rules:
-  - host: dica.hasslab.pro
+  - host: dica.comphass.com.br
     http:
       paths:
       - path: /

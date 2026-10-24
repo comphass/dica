@@ -70,7 +70,7 @@ def main():
         "",
         "Limiares: erro HTTP &lt; 1% e p95 &lt; 2000 ms.",
         "",
-        "> Mede o caminho **GitHub Actions → dica.hasslab.pro**. Não reproduz 500 celulares no Brasil; mede se o nginx e o ingress aguentam o pico de abertura da página.",
+        "> Mede o caminho **GitHub Actions → dica.comphass.com.br**. Não reproduz 500 celulares no Brasil; mede se o nginx e o ingress aguentam o pico de abertura da página.",
         "",
     ]
 
